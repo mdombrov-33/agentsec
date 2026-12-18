@@ -4,7 +4,7 @@
 [![License: MIT](https://img.shields.io/github/license/mdombrov-33/agentsec?style=flat&color=64748b)](LICENSE)
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-compatible-64748b?style=flat)](https://agentskills.io/)
 [![Skills.sh installs](https://skills.sh/b/mdombrov-33/agentsec)](https://skills.sh/mdombrov-33/agentsec/agentsec)
-[![Tessl quality score for v0.2.0](https://img.shields.io/badge/Tessl%20quality%20v0.2.0-88%25-16a34a?style=flat)](https://tessl.io/registry/mellow-vex/agentsec/0.2.0)
+[![Tessl quality score for v0.2.0](https://img.shields.io/badge/Tessl%20quality%20v0.2.0-89%25-16a34a?style=flat)](https://tessl.io/registry/mdombrov-33/agentsec/0.2.0)
 
 A security engineering skill for **LLM applications, RAG, tool-using agents, coding agents and MCP**.
 
