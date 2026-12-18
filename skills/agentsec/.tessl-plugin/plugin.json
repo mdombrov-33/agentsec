@@ -1,0 +1,9 @@
+{
+  "name": "local/agentsec",
+  "description": "Design, implement, review, adversarially test, and assess production readiness of secure LLM applications, RAG, tool-using agents, coding agents, and MCP integrations. Use for AI security, threat modeling, prompt injection, data isolation, memory, delegated authority, or agent incidents.",
+  "private": true,
+  "skills": [
+    "."
+  ],
+  "version": "0.1.0"
+}

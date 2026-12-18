@@ -10,3 +10,6 @@ dist/
 .agents/
 .claude/
 skills-lock.json
+.tessl/
+evals/
+.mcp.json

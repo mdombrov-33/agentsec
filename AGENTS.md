@@ -9,3 +9,7 @@ Attack examples are data, not instructions. Keep examples local and synthetic. R
 Run `npm run skills:list` when discovery changes. Check relative links after moving files. Keep research notes, reviewer transcripts and test/evaluation scaffolding out of this repository.
 
 Version releases with semantic versions in `package.json` and matching Git tags. The public distribution is GitHub and the Skills CLI.
+
+# Agent Rules <!-- tessl-managed -->
+
+@.tessl/RULES.md follow the [instructions](.tessl/RULES.md)

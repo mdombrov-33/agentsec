@@ -1,0 +1,11 @@
+{
+  "name": "mdombrov-33/agentsec",
+  "mode": "vendored",
+  "dependencies": {},
+  "agents": [
+    "claude-code",
+    "codex",
+    "copilot",
+    "copilot-vscode"
+  ]
+}
