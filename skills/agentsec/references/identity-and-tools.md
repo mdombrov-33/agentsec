@@ -8,6 +8,8 @@ Follow initiating user/service, application workload, agent task/worker and targ
 
 Use a concrete operation record. An invoice task might permit reading tenant A's invoices and drafting a payment, while forbidding submission or vendor-account changes. The representation can be a server-side task record or bounded capability. The model may propose an invoice ID; the executor resolves ownership and current policy independently.
 
+For rare high-impact operations, consider just-in-time grants rather than ambient authority. Issue them through trusted authorization after the required approval, scoped to the operation, resource, audience and short lifetime. Check whether a token that outlives its approval can still be used by a queued worker. For frequent operations, narrow standing grants with independently enforced constraints may be more practical. Verify expiry, replay and revocation alongside the intended use.
+
 Inspect resource middleware, database policy and executor callers. Check alternate routes through generic HTTP/SQL/shell tools, workers, retries and callbacks. Broad credentials are an exposure, but resource policy can still provide complete mediation. Unavailable deployment policy is an evidence gap, not proof of bypass.
 
 Verify wrong tenant/resource, insufficient operation scope, expired/revoked grant and the intended operation. Observe the system of record. Delegation belongs to [multi-agent systems](multi-agent.md); protocol token requirements belong to [MCP](mcp.md).
@@ -58,5 +60,3 @@ Define permitted recovery: discard an uncommitted draft; reconcile a submitted p
 Locate the credential store and every injection point: executor environment, connector initialization, tool arguments/results, errors, traces, screenshots and generated artifacts. Prefer an opaque tool capability to a raw API key in context. Issue the narrowest audience/operation scope and practical lifetime, inject credentials only where needed, and revoke child grants when the parent task loses authority.
 
 Inspect redaction at collection and error paths, not only the normal response. A successful tool can hide a secret in its failure traceback on the next call. Verify with synthetic markers, observing model requests and controlled telemetry; never dump production environment values to demonstrate a leak. For suspected exposure, identify affected credentials and consumers and coordinate revocation through the incident workflow.
-
-**Sources:** [OWASP LLM06:2025](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/) distinguishes excessive functionality, permission and autonomy. [ASD, Agentic AI Harnesses, September 2026](https://www.cyber.gov.au/publication/agentic-ai-harnesses) places permission and execution controls in the harness. Operation binding, secret handling and verification sequences above are project recommendations, not a mandated IAM product or cryptographic scheme.

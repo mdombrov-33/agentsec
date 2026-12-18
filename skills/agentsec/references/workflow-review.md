@@ -4,7 +4,7 @@
 
 Establish whether the request concerns a diff, component, architecture or deployed system. Record the version and accessible evidence. Trace callers and downstream sinks of a focused change; explain any boundaries outside the review. For a broad review, use the entrypoint's surface inventory and account for unknown deployment behavior.
 
-Identify the initiating subject and allowed objective. Follow representative input through context assembly, retrieval/memory, model proposal, authorization, tool execution, rendering and stored state. Record the authority actually exercised, including shared accounts, retries and fallback routes. Diagram data and authority separately when they diverge.
+Use the entrypoint's boundary record to compare intended authority with exercised authority. Where present, compare the [Agent Contract](agent-contract.md) with actual runtime enforcement, including shared accounts, retries and fallback routes. Trace callers to the observed effect.
 
 ## Investigate consequential paths
 
@@ -18,7 +18,7 @@ Check secure alternatives before reporting: middleware, row-level policy, deploy
 
 Rank reachable confidentiality, integrity, availability and authority failures ahead of hypothetical weaknesses. Capture prerequisites, tenant/resource scope, persistence, propagation and reversibility. Treat severity and confidence independently; label uncertain exploitability rather than asserting it.
 
-For each finding, provide its location, causal path, impact, owning enforcement point and a verification method. Include important existing controls and explain why they are insufficient. Consolidate symptoms sharing one root failure while retaining distinct affected paths.
+For each finding, present the relevant boundary record, code or trace location, severity, confidence and corrective action. Include existing controls and how the demonstrated path bypasses them. Consolidate symptoms sharing one root failure while retaining distinct affected paths.
 
 For example, a retrieval finding should identify the model call that received another tenant's marker, the later citation filter, and the missing authorization before that call. Say whether the input capture was executed or inferred from code. “RAG may leak data” is not an actionable finding. If row-level policy filters the candidate set first, explain that protection instead of repeating the suspicion.
 

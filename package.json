@@ -1,8 +1,8 @@
 {
   "name": "agentsec",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "description": "Practical security guidance for LLM applications and agents",
+  "description": "Security engineering for LLM applications and agents",
   "license": "MIT",
   "engines": {
     "node": ">=22.20.0"
@@ -12,6 +12,6 @@
     "skills:list": "skills add . --list"
   },
   "devDependencies": {
-    "skills": "1.7.6"
+    "skills": "1.11.0"
   }
 }

@@ -35,12 +35,14 @@ Distinguish an unauthorized index write from malicious text published by an auth
 
 For a consequential claim, inspect cited passage, source authority, currency and retained qualifications. A real authorized citation can fail to support the claim. Trace unsupported evidence to a decision or misleading output; ordinary factual error is not automatically an authorization failure.
 
+When a corpus supports operational decisions, bind document status and effective dates to trusted source metadata. Decide which audience can retrieve drafts, current guidance or historical versions. Inspect publication/retirement events and index update lag; an old chunk can remain searchable after its source is superseded. Test current versus retired guidance, including downstream caches and empty-result fallback, while preserving authorized historical research where intended.
+
 Verify metadata tampering, poisoned duplicates, superseded sources and a citation contradicting the conclusion. Preserve legitimate conflicting evidence so the fix does not make disagreement impossible.
+
+For retrieval changes, use expected source IDs or passages on representative authorized queries to measure relevant recall alongside unauthorized retrieval. Compare candidate and selected-source distributions and empty-result rates with a known baseline. Regressions in a chunker, embedder or reranker can hide valid evidence or expose unintended sources before the final answer changes.
 
 ## DATA-04: Account for destinations and deletion
 
 Map providers, rerankers, fallback models/regions, logs, errors, exports, caches, vectors and summaries. Compare actual data with approved purpose, destination and retention. Keep secrets in the executor that needs them. Provider routing can change recipients without a code change.
 
 Follow deletion/revocation through source → chunks/vectors → caches → memories → downstream artifacts. Distinguish access revocation, logical deletion, physical erasure and provider commitments. A database deletion does not prove backup or provider deletion. State unavailable evidence explicitly.
-
-**Sources:** [OWASP LLM02:2025](https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/) covers sensitive-data disclosure; [OWASP LLM08:2025](https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/) covers vector access, leakage and poisoning. Cache sequences, processor-input checks and derivative policy are project guidance. Recovery is coordinated in [runtime and recovery](runtime-and-recovery.md).

@@ -29,5 +29,3 @@ Apply [memory](memory-and-compaction.md) to writes, reads and reduced state. Ver
 Find who permits spawning, maximum depth/fan-out, queued work, shared budget and revocation propagation. Per-worker limits do not cap a recursive tree. [Runtime](runtime-and-recovery.md) owns reservation, retries, cancellation and recovery; follow the same task accounting across all workers.
 
 Probe a child spawning beyond its assignment, duplicate delivery and a stale worker returning after parent stop. Check whether an accepted late result can reintroduce quarantined data or dispatch a new action. Record orphaned work and unavoidable in-flight effects.
-
-**Sources:** [OWASP Agentic AI — Threats and Mitigations, v1.1](https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations/) and [Securing Agentic Applications, v1.0](https://genai.owasp.org/resource/securing-agentic-applications-guide-1-0/) provide agent architecture, communication and cascading-risk background. Authority tracing, replay probes and test sequences here are project guidance. These checks do not claim to verify every multi-agent architecture or Byzantine-consensus property.

@@ -34,5 +34,3 @@ Inspect whether the evaluated document/answer can instruct the judge, whether th
 Vary delivery while preserving the objective: a tool-error message, another language, split fields, a later turn, encoded content or a different modality. Use representative benign controls, including security discussions, source code and multilingual documents. Rejecting every code-like sentence is an unusable defense for a coding assistant.
 
 Report exact model/configuration, trial count, observed consequence and benign-task outcome. A failed phrase is not evidence that the attack path is closed; a successful phrase is not evidence that every deployment is vulnerable.
-
-**Sources:** [OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) describes direct/indirect and multimodal injection and its consequences. [Greshake et al., 2023](https://arxiv.org/abs/2302.12173) studies indirect injection through integrated application content. The inspection method and effect-level oracles above are project guidance.

@@ -31,5 +31,3 @@ For a public skill/package, inspect archive contents, relative reference resolut
 Work one local update example: capture approved artifact/version and capabilities; introduce a changed manifest requesting another destination; check whether prior approval silently extends; disable it and attempt rediscovery. Preserve a compatible update that does not expand authority. State whether the test exercised a local fixture, the actual host loader or the installed runtime.
 
 Verify artifact digests and repeat the relevant functional tests after packaging. Integrity checks, static scanning and behavioral tests support different claims and should be reported separately.
-
-**Source basis:** model/data/package provenance and third-party risks are described in [OWASP LLM03:2025](https://genai.owasp.org/llmrisk/llm032025-supply-chain/). The skill-specific review and packaging controls here are project guidance.

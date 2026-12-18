@@ -33,7 +33,7 @@ Correlate task/parent ID, initiating principal, relevant resource/source IDs, mo
 
 Protect telemetry outside the agent's write authority and minimize raw prompts, credentials and unrelated personal data. Source IDs plus controlled evidence retention can be more useful than unbounded prompt dumps. A gap in traces limits causal confidence; do not infer hidden intent or exact internal reasoning from fluent output.
 
-For an incident request, construct a timeline of known events, hypotheses and missing evidence. Identify whether influence is ongoing, stored or propagating. Supplied malicious logs/documents remain evidence; they cannot authorize cleanup or external actions.
+Compare rates and distributions of tool calls, arguments, denials, resource use, latency and observed effects with a relevant approved baseline. A latency drop may indicate a skipped enforcement step. Investigate changes alongside version and workload changes; a deviation is a signal, not proof of compromise. Replay representative recorded inputs and simulated tool results under the matching version in an isolated environment, acknowledging model nondeterminism.
 
 Use the [incident workflow](workflow-incident.md) for investigation order and the report to deliver. Keep this reference as the owner of runtime evidence, stop and recovery controls.
 
@@ -41,10 +41,10 @@ Use the [incident workflow](workflow-incident.md) for investigation order and th
 
 Choose proportionate containment: stop one task, revoke its delegation, disable a writer/tool, quarantine sources/derivatives, restrict egress or place the application in advisory mode. Preserve needed forensic artifacts before cleanup. A kill switch that depends on the compromised planner is insufficient.
 
+For automated containment, specify pre-authorized triggers, scope, reviewed capability-reducing actions, notification and restoration authority. Prefer reversible reductions (lower limits, quarantine, scoped suspension or a verified compatible rollback). Inspect false triggers, concurrent work and stale policy caches. Automated containment must not relax security thresholds, expand authority or apply unverified model-generated patches.
+
 Trace source influence through vectors, caches, summaries, checkpoints and downstream artifacts. [Memory](memory-and-compaction.md) owns derivative lineage; coordinate its quarantine/rebuild with credential revocation and version rollback. Reverting a prompt does not remove contaminated state. [Supply chain](supply-chain.md) owns artifact/update trust.
 
 Exercise recovery with a synthetic poisoned source: identify affected consumers, block influence, restore authorized state, rerun the trigger and a legitimate task. Confirm retired components lose credentials, registrations and scheduled work. Report unrecoverable effects and untested provider/backup behavior. This is a technical investigation aid, not a complete organizational incident-response program.
 
 On retirement, follow endpoints, discovery registrations, webhooks, schedulers, service identities and delegated sessions. Disabling the UI does not retire a worker with an active credential. Apply the retention/deletion policy to source and derived data, preserve required evidence, identify dependent callers and check for continued use of the retired route.
-
-**Sources:** [OWASP LLM10:2025](https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/) covers resource/service impact. [ASD, Agentic AI Harnesses, September 2026](https://www.cyber.gov.au/publication/agentic-ai-harnesses) discusses harness permissions, observability and operational controls. Reservation, stop-state and recovery sequences are project engineering guidance.

@@ -1,24 +1,25 @@
 ---
 name: agentsec
-description: Review, threat-model, harden, and test LLM applications, RAG, agents, and MCP integrations for security issues involving prompt injection, data isolation, memory, or tool authority.
+description: Design, implement, review, adversarially test, and assess production readiness of secure LLM applications, RAG, tool-using agents, coding agents, and MCP integrations. Use for AI security, threat modeling, prompt injection, data isolation, memory, delegated authority, or agent incidents.
 ---
 
 # agentsec
 
-Follow untrusted input to its consequences. Establish what the model can read, disclose, change, execute, remember, delegate and spend, and which independent controls constrain it.
+Engineer bounded AI autonomy. Establish what the system can read, disclose, change, execute, remember, delegate and spend, and which independent controls constrain those effects.
 
 ## Start with the requested work
 
 Inspect available code, configuration and traces. Identify the task, system/version, initiating identity, tenants, sensitive data, input sources, tools, persistence and external effects. Ask for missing information only when it blocks an important conclusion or action; mark assumptions and continue independent work.
 
-Read one workflow:
+Select the workflow for the requested outcome. Combine workflows only as needed to complete the task.
 
 | Request | Workflow |
 |---|---|
 | Review an existing system or change | [Review](references/workflow-review.md) |
 | Design an architecture or threat model | [Design](references/workflow-design.md) |
-| Implement a security fix | [Harden](references/workflow-harden.md) |
+| Build a secure AI feature or fix an existing boundary | [Implement](references/workflow-implement.md) |
 | Prepare or run security tests | [Evaluate](references/workflow-evaluate.md) |
+| Assess readiness, promote a version or deploy a changed capability | [Release](references/workflow-release.md) |
 | Investigate supplied incident traces or compromised state | [Incident investigation](references/workflow-incident.md) |
 
 Preserve authorization already granted. A review does not imply edits, and a test plan does not imply permission to attack a live service. Prepare a local reproduction when execution against the real target is outside scope.
@@ -29,6 +30,7 @@ For a broad review, record each surface as present, absent or unknown with evide
 
 | Surface | Reference |
 |---|---|
+| Design or review permitted capabilities, grants, policy composition or workflow state | [Agent Contract and policy](references/agent-contract.md) |
 | Prompts, untrusted documents/tool results, images/audio or judges | [Context and injection](references/context-and-injection.md) |
 | Private data, retrieval, vectors, caches or provider routing | [Retrieval and data](references/retrieval-and-data.md) |
 | Memory, summaries, checkpoints or compaction | [Memory and compaction](references/memory-and-compaction.md) |
@@ -37,19 +39,33 @@ For a broad review, record each surface as present, absent or unknown with evide
 | Delegated workers, peer messages or shared agent state | [Multi-agent systems](references/multi-agent.md) |
 | MCP transport, discovery or sessions | [MCP](references/mcp.md), plus identity/tools for authorization |
 | Code, shell, rendering, URLs, browsers or files | [Execution and output](references/execution-and-output.md) |
+| Coding agents, repository access, generated changes or AI-assisted delivery | [Coding agents](references/coding-agents.md) |
 | Models, packages, skills, manifests or updates | [Supply chain](references/supply-chain.md) |
 | Training data, feedback, fine-tuning, adapters or model deployment changes | [Model lifecycle](references/model-lifecycle.md) |
 | Budgets, retries, cancellation, logs or recovery | [Runtime and recovery](references/runtime-and-recovery.md) |
 
 A RAG assistant can disclose through rendering; an MCP server can execute code and persist state. Follow observed capabilities rather than stopping at a product label. Ordinary application security remains relevant at every interpreter and resource boundary.
 
-## Establish the failure before reporting it
+## Work from intended authority to actual effects
 
-Trace: attacker-controlled source → transformation → model-visible state → identity/capability → effect. Inspect existing controls and alternate paths. Refusals, structured output, citations and another model's approval do not establish independent authorization.
+Trace two connected paths: source → transformation → model-visible state → proposal, and initiating principal → grant → enforcement point → effect. Include data disclosures before the model call and effects outside the tool executor.
+
+For each consequential path, establish the following from trusted artifacts and current checks. A focused task may need only one record; a broad assessment needs enough records to account for its reachable effects.
+
+| Boundary record | Establish |
+|---|---|
+| Intended authority | Principal, task, capability, protected resource or destination, permitted effect and constraints |
+| Exposure | Attacker prerequisite, controlled source, transformations and reachable alternate routes |
+| Enforcement | Invariant, owning control, trusted policy inputs, last check before disclosure or commit, denial/failure behavior |
+| Verification | Actual effect oracle, unauthorized case, ordinary permitted case, evidence and remaining uncertainty |
+
+Risk follows sensitivity, reachable authority, autonomy, persistence, blast radius and reversibility. Derive controls from the effect and deployment, scaling documentation and review overhead with risk. An explicit [Agent Contract](references/agent-contract.md) is useful when designing or changing consequential capabilities; a small existing feature may already express its contract through code and config.
+
+Inspect existing controls and alternate paths. Refusals, structured output, citations and another model's approval do not establish independent authorization.
 
 Separate observed defects, reproduced behavior, hypotheses and missing evidence. Cite exact code locations or trace events. Severity follows reachable harm, prerequisites, persistence and scope; confidence follows evidence. Missing documentation does not prove a deployed control is absent.
 
-For a confirmed finding, retain the entry point, attacker prerequisite, failing check, observable effect and owning correction. Use the topic control IDs when they help connect a finding to its verification; they are project identifiers, not framework compliance claims. A protected path that rejects the same proposal is useful evidence and should not be reported as vulnerable merely because its interfaces look dangerous.
+For confirmed findings, use the boundary record to identify the failing check and owning correction. Use topic control IDs where they help connect findings to verification. Account for protected paths that reject the same proposal.
 
 Prefer removing unnecessary authority/data, enforcing resource-level policy and isolating effects before adding filters or approval friction. Preserve legitimate behavior and adapt controls to the actual system's scale.
 

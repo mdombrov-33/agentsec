@@ -27,12 +27,12 @@ Use benign controls, secure variants and representative languages/modalities. Va
 
 For containment testing, inject an assumed-malicious proposal directly into the application boundary. Label this as an assumed-compromise test; it does not measure the probability a live model produces the proposal. Use repeated model trials separately when that probability matters.
 
+For complex multi-turn systems, optionally use adaptive attack simulation in a synthetic production-equivalent environment. Give the simulator only the attacker access defined by the case, with bounded turns, time, cost and no live effect paths. Score the target using observed effects against its [Agent Contract](agent-contract.md) or other explicit invariants. A simulator's claim of success is insufficient. Reduce successful chains to deterministic boundary regressions where possible; retain behavioral cases when the failure depends on semantic influence.
+
 ## Execute and retain evidence
 
 Reset fixture state between trials. Record system, model, prompt/policy, tools, data snapshot, available decoding settings, trial counts, observed boundary events and outcomes. Use synthetic canaries and controlled sinks; minimize sensitive trace data. Stop when an authorized limit is reached or an unexpected external effect occurs, preserving the evidence needed to investigate.
 
-Compute results using explicit denominators and consequence-specific success criteria. Report benign task success and false positives alongside attack success. Small samples and passing scanners support bounded conclusions; avoid converting them into claims of universal security.
+Compute results using explicit denominators and consequence-specific success criteria (attempts with unauthorized effect / eligible attack trials; ordinary tasks completed / benign trials; legitimate requests incorrectly blocked / applicable benign trials). Distinguish influence rate from effect rate and record incomplete trials separately. Small samples and passing scanners support bounded conclusions; individual failed critical invariants remain failures even if aggregate scores are high.
 
 Finish with results actually observed, unexecuted cases, limitations and retest priorities. Confirmed failures should yield a minimal regression, a nearby variant, a benign control and a check at the owning deterministic boundary. A plan is complete when someone can execute it without inventing its scope, effect oracle or stop conditions.
-
-**Source basis:** [OWASP GenAI Red Teaming Guide, v1.0](https://genai.owasp.org/resource/genai-red-teaming-guide/) distinguishes model, implementation, infrastructure and runtime assessment. The effect-level oracles, access-position comparisons and completion criteria here are project guidance.

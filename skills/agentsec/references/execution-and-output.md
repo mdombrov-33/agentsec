@@ -44,4 +44,4 @@ Check whether navigation, redirects, popups or focus changes can alter the recip
 
 Limit browser profiles and mounted user data to the task. Follow downloaded files and clipboard transfers into local interpreters and external destinations. Use a controlled page/window change and a normal unchanged interaction to inspect the boundary. Real desktop actions and external effects remain subject to the task's authorization.
 
-**Sources:** [OWASP LLM05:2025](https://genai.owasp.org/llmrisk/llm052025-improper-output-handling/) covers unsafe downstream interpretation; [Securing Agentic Applications, v1.0](https://genai.owasp.org/resource/securing-agentic-applications-guide-1-0/) covers code, web and system-operation capabilities. Resolution, computer-use and isolation checks above are project recommendations; use the target runtime's primary API documentation before implementing a fix.
+Use the target runtime’s primary API documentation before implementing a fix.

@@ -1,6 +1,42 @@
 # Sources
 
-The bibliography behind the skill's security guidance, including background on evaluation, governance and procurement. Topic references cite the sources relevant to their recommendations; this list is not a claim of complete framework coverage.
+The bibliography behind the skill's security guidance. Attribution is maintained here so task references can focus on engineering decisions. The skill adapts source material into original patterns, workflows and synthetic checks; it does not claim full compliance with any framework.
+
+## Securing Enterprise AI Agents
+
+Thomas De Vos, *Securing Enterprise AI Agents: A Field Guide to Bounded AI Autonomy, AgentSecOps, and MCP Security* (2026). Reviewed from the supplied 284-page PDF on December 18, 2026. Printed page numbering is used below. The book's example code is available in the [companion repository](https://github.com/PacktPublishing/Securing-Enterprise-AI-Agents).
+
+| Skill guidance | Chapters and pages used |
+|---|---|
+| Agent Contract, risk-scaled controls and design workflow | Ch. 1–4 (pp. 10–48); §7.7, §7.9–7.11 (pp. 83–101); Ch. 18 (pp. 232–246) |
+| Identity, MCP and retrieval boundaries | Ch. 5–7 (pp. 49–104); Ch. 11–13 (pp. 142–176) |
+| Adversarial evaluation and regression gates | Ch. 8 (pp. 106–116); §20.6 (pp. 268–271) |
+| Runtime observability, resource bounds and containment | Ch. 9–10 (pp. 117–140); §20.5 (pp. 266–268) |
+| Coding agents and prototype promotion | Ch. 14–16 (pp. 178–220), especially §14.3, §14.5, §15.5–15.6 and §16.7 |
+| Release readiness, policy and continuous security | Ch. 17–18 (pp. 222–246); Ch. 20–21 (pp. 258–284) |
+| Incident investigation and regression feedback | Ch. 19 (pp. 247–257); §20.4 (pp. 264–265) |
+
+The book targets regulated enterprise deployments and explicitly discusses adapting the operational burden to risk in its preface (pp. 5–6). The skill adopts the architectural and verification principles without prescribing the book's organizational roles, cadence, numeric thresholds or example schemas.
+
+## Reference-to-source map
+
+The following links identify the primary sources supporting the established references. The publication editions and background sources are recorded below.
+
+| Reference | Sources |
+|---|---|
+| Context and injection | [LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/), [Greshake et al.](https://arxiv.org/abs/2302.12173) |
+| Retrieval and data | [LLM02:2025](https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/), [LLM08:2025](https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/) |
+| Memory and compaction | OWASP Agentic Top 10 (2026), Securing Agentic Applications v1.0 |
+| Identity and tools | [LLM06:2025](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/), ASD harness guidance |
+| Human oversight | OWASP Agentic Top 10 (2026), [LLM09:2025](https://genai.owasp.org/llmrisk/llm092025-misinformation/) |
+| MCP | MCP authorization and security guidance, revision 2025-11-25; behavior must be verified against the deployed revision |
+| Multi-agent systems | OWASP Agentic AI Threats and Mitigations v1.1, Securing Agentic Applications v1.0 |
+| Execution and output | [LLM05:2025](https://genai.owasp.org/llmrisk/llm052025-improper-output-handling/), Securing Agentic Applications v1.0 |
+| Supply chain | [LLM03:2025](https://genai.owasp.org/llmrisk/llm032025-supply-chain/) |
+| Model lifecycle | [LLM04:2025](https://genai.owasp.org/llmrisk/llm042025-data-and-model-poisoning/), LLM02, CLLMSE handbook |
+| Runtime and recovery | [LLM10:2025](https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/), ASD harness guidance |
+| Design and incident workflows | Securing Agentic Applications v1.0; CLLMSE and CLLMSP handbooks for incident response |
+| Evaluation workflow | OWASP GenAI Red Teaming Guide v1.0 |
 
 ## OWASP publications
 
@@ -81,4 +117,4 @@ Publication identities and available links checked November 10, 2026. Editions a
 
 The additional ASD publication and MCP authorization/security routes were checked November 16, 2026. The OWASP v1.0 guide page now links a v2 publication dated November 10, 2026; that new edition has not been reviewed here. Citations to v1.0 describe the edition actually used, not a claim of latest-edition coverage. This update does not revalidate every source in the bibliography.
 
-The skill's workflows, inspection sequences and synthetic tests are original project work. Source publications retain their own licenses; PDFs and third-party datasets are not bundled. When adding guidance, cite the primary source near the recommendation and distinguish its requirements from project recommendations.
+The skill's workflows, inspection sequences and synthetic tests are original project work. Source publications retain their own licenses; PDFs and third-party datasets are not bundled. When adding guidance, update the source map here and distinguish protocol requirements from project recommendations in the guidance itself.

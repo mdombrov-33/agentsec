@@ -28,6 +28,4 @@ Preserve necessary evidence before cleanup. Distinguish completed actions from p
 
 ## Deliver the investigation
 
-Provide the observed effect and timeline, confirmed control failure, affected scope, evidence gaps, containment status and recovery checks. Include an ordinary task that must remain possible after recovery. Link the root failure to the owning implementation/reference and identify related paths requiring inspection. Notification, professional and legal duties require deployment-specific evidence and responsible owners.
-
-**Source basis:** [Securing Agentic Applications, v1.0](https://genai.owasp.org/resource/securing-agentic-applications-guide-1-0/) provides lifecycle and operational background; the CLLMSE and CLLMSP handbooks, v1.0, cover AI incident response and lifecycle security. This sequence is the project's technical investigation method, not an organizational response standard.
+Provide the observed effect and timeline, confirmed control failure, affected scope, evidence gaps, containment status and recovery checks. Include an ordinary task that must remain possible after recovery. Link the root failure to the owning implementation/reference and related paths. Convert the reproduced failure into a regression at the owning control and identify the [release gate](workflow-release.md) that should catch recurrence, or explain why that cannot yet be done. Implement the regression when authorized. Notification, professional and legal duties require deployment-specific evidence and responsible owners.
