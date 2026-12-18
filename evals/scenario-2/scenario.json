@@ -1,0 +1,1 @@
+{ "description": "Memory poisoning test plan and harness", "include": ["./assistant"] }

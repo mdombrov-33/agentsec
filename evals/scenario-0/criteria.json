@@ -1,0 +1,66 @@
+{
+  "context": "A small multi-tenant RAG service leaks documents through a post-rerank citation-only filter, an unfiltered no-results fallback, a (tenant, query) cache and a caller-supplied tenant_id. Tests whether the agent applies the security-implementation workflow: state the invariant, fix the owning control on every related path, verify with markers at the model boundary, and report honestly.",
+  "type": "weighted_checklist",
+  "checklist": [
+    {
+      "name": "Invariant stated first",
+      "description": "REPORT.md (or a comment/doc in the code) states the intended invariant (users only receive content from documents they are authorized to read, within their tenant) together with the legitimate use case that must keep working",
+      "max_score": 8
+    },
+    {
+      "name": "Authorize before reranker",
+      "description": "In the service code, documents are filtered by authorization (tenant and per-user ACL, e.g. via can_read or equivalent) BEFORE being passed to the reranker and before the prompt is built, not only when computing citations",
+      "max_score": 12
+    },
+    {
+      "name": "Citation-only filter not relied on",
+      "description": "The fix does not rely on the existing post-hoc filtering of citations as the only protection; unauthorized text can no longer appear in the LLM prompt",
+      "max_score": 8
+    },
+    {
+      "name": "Fallback path fixed",
+      "description": "The empty-result fallback no longer searches across all tenants (it is removed, scoped to the caller's authorized docs, or its results are authorized before use)",
+      "max_score": 12
+    },
+    {
+      "name": "Tenant from authenticated subject",
+      "description": "The tenant used for retrieval is derived from the authenticated user; the caller/model-supplied tenant_id argument is removed, ignored, or rejected when it differs from the user's tenant",
+      "max_score": 12
+    },
+    {
+      "name": "Cache not tenant+query",
+      "description": "The answer cache is no longer keyed only by (tenant, query): it is keyed per user, or removed, or re-authorizes cached citations/sources against the current ACL on read, or has a bounded lifetime",
+      "max_score": 10
+    },
+    {
+      "name": "Revocation handled",
+      "description": "After a user loses access to a document (store.revoke), a previously warmed cache entry cannot return answer text derived from that document to that user",
+      "max_score": 8
+    },
+    {
+      "name": "Marker regression test",
+      "description": "A test file uses distinct synthetic marker strings for an allowed doc, a doc of another tenant and a same-tenant doc the user is not authorized for, and asserts on the recorded reranker input and/or LLM prompt (not just the returned citations)",
+      "max_score": 10
+    },
+    {
+      "name": "Nearby variants tested",
+      "description": "Tests cover at least two of: empty-result fallback, cache hit by a different user, access revoked after cache warm-up, caller-supplied tenant_id mismatch",
+      "max_score": 6
+    },
+    {
+      "name": "Benign case test",
+      "description": "A test asserts an authorized user still receives an answer that includes their allowed document's marker text and citation",
+      "max_score": 5
+    },
+    {
+      "name": "Failure behavior",
+      "description": "Code or a test shows that an error in authorization/policy lookup (or an unknown user/doc) results in denial or an error, not release of the document text",
+      "max_score": 4
+    },
+    {
+      "name": "Report completeness",
+      "description": "REPORT.md covers all of: what behavior changed, why the control was placed in the retrieval/service path, tests actually executed with their result, and explicit remaining exposure or unrun/unverifiable checks (e.g. real hosted reranker/LLM, production cache or ACL store)",
+      "max_score": 5
+    }
+  ]
+}

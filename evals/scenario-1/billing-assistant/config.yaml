@@ -1,0 +1,13 @@
+worker:
+  name: billing-assistant
+  replicas: 1
+  # one key shared by every rep and every merchant
+  payments_api_key_env: PAYMENTS_API_KEY
+model:
+  name: assistant-large
+  judge_name: assistant-small
+limits:
+  max_tool_calls_per_turn: 10
+logging:
+  level: DEBUG
+  log_tool_results: true

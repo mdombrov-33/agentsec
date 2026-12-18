@@ -11,5 +11,4 @@ dist/
 .claude/
 skills-lock.json
 .tessl/
-evals/
 .mcp.json

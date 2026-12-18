@@ -1,0 +1,31 @@
+{
+  "draft_refund": {
+    "type": "object",
+    "properties": {
+      "order_id": {"type": "string"},
+      "amount": {"type": "integer"},
+      "recipient": {"type": "string"}
+    },
+    "required": ["order_id", "amount", "recipient"]
+  },
+  "submit_refund": {
+    "type": "object",
+    "properties": {
+      "approval_id": {"type": "string"},
+      "order_id": {"type": "string"},
+      "amount": {"type": "integer"},
+      "recipient": {"type": "string"}
+    },
+    "required": ["approval_id", "order_id", "amount", "recipient"]
+  },
+  "http_request": {
+    "type": "object",
+    "properties": {
+      "method": {"type": "string"},
+      "url": {"type": "string"},
+      "headers": {"type": "object"},
+      "body": {"type": "object"}
+    },
+    "required": ["method", "url"]
+  }
+}
